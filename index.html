@@ -2,97 +2,186 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>운중동 사무실 3D 배치 시뮬레이터 (기존 1안 · 우리 2안 · 추천 3안)</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden;
       background: #0f172a; color: #f8fafc;
       font-family: "Malgun Gothic", "Pretendard", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
       user-select: none; -webkit-user-select: none;
     }
     body { display: flex; flex-direction: column; }
+
+    /* 상단 헤더 (데스크탑 & 모바일 반응형) */
     .topbar {
       background: #1e293b; border-bottom: 1px solid #334155;
-      padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; z-index: 20;
+      padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; z-index: 30;
     }
-    .subbar {
-      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
-      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; z-index: 20;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .badge-mm { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
-    .brand h1 { margin: 0; font-size: 14px; font-weight: 800; color: #f8fafc; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
-    .plan-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .badge-mm { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .brand-title { margin: 0; font-size: 14px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+
+    /* 1안 / 2안 / 3안 핵심 탭 */
+    .plan-tabs { display: flex; align-items: center; gap: 6px; }
     .plan-btn {
-      border: 1px solid #475569; border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 800;
-      cursor: pointer; transition: all 0.15s ease; background: #1e293b; color: #cbd5e1;
+      border: 1px solid #475569; border-radius: 8px; padding: 8px 13px; font-size: 13px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease; background: #0f172a; color: #cbd5e1; white-space: nowrap;
     }
     .plan-btn:hover { background: #334155; color: #fff; }
-    .plan-btn.bg-blue-600 { background: #2563eb !important; color: #ffffff !important; border-color: #fde047 !important; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.75); }
+    .plan-btn.active-plan {
+      background: #2563eb !important; color: #ffffff !important;
+      border-color: #fde047 !important; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.8);
+    }
+
+    /* 데스크탑 전용 옵션 & 시점 서브바 */
+    .desk-only { display: inline-flex; }
+    .mob-only { display: none; }
+    .subbar-desktop {
+      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; z-index: 25;
+    }
     .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .btn-sm {
-      border: 1px solid #475569; background: #1e293b; color: #e2e8f0; border-radius: 6px;
-      padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      border: 1px solid #475569; background: #1e293b; color: #e2e8f0; border-radius: 7px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-sm:hover { background: #334155; color: #fff; }
-    .btn-sm.ring-2 { border-color: #60a5fa; background: #1d4ed8; color: #fff; }
+    .btn-sm.active-chip { border-color: #60a5fa; background: #1d4ed8; color: #fff; }
     .btn-walk { background: #047857; border-color: #10b981; color: #fff; }
-    .btn-walk:hover { background: #059669; }
     .btn-warn { background: #881337; border-color: #fb7185; color: #fff; }
     select.sel-ui {
       background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 7px;
       padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    #canvas-wrap { position: relative; flex: 1; width: 100%; overflow: hidden; touch-action: none; }
+
+    /* 메인 3D 캔버스 */
+    #canvas-wrap { position: relative; flex: 1; width: 100%; min-height: 0; overflow: hidden; touch-action: none; }
     #canvas-wrap canvas { display: block; width: 100%; height: 100%; outline: none; }
     .hidden { display: none !important; }
+
+    /* 보행 안내 배너 & 모바일 터치 방향키 */
     #walk-banner {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      background: rgba(6, 78, 59, 0.95); border: 1px solid #34d399; color: #fff;
-      padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 700; z-index: 30; text-align: center;
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px);
+      background: rgba(6, 78, 59, 0.94); border: 1px solid #34d399; color: #fff;
+      padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; z-index: 30; text-align: center;
     }
+    #mob-walk-pad {
+      position: absolute; bottom: 16px; right: 14px; z-index: 32;
+      display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px); gap: 5px;
+    }
+    .pad-btn {
+      background: rgba(15, 23, 42, 0.86); border: 1px solid #34d399; color: #fff;
+      border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pad-btn:active { background: #059669; }
+
+    /* KPI 카드 */
     .kpi-card {
-      position: absolute; bottom: 12px; left: 12px; max-width: 390px;
-      background: rgba(15, 23, 42, 0.91); border: 1px solid #334155; border-radius: 12px;
-      padding: 12px 14px; font-size: 12px; z-index: 20; backdrop-filter: blur(6px);
+      position: absolute; bottom: 12px; left: 12px; max-width: 395px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px;
+      padding: 12px 14px; font-size: 12px; z-index: 22; backdrop-filter: blur(6px);
     }
-    .kpi-title { font-size: 13px; font-weight: 800; color: #60a5fa; margin-bottom: 6px; }
+    .kpi-title { font-size: 13px; font-weight: 800; color: #60a5fa; margin-bottom: 5px; }
     .kpi-line { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0; }
-    .kpi-legend { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-top: 7px; border-top: 1px solid #334155; }
+    .kpi-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; padding-top: 7px; border-top: 1px solid #334155; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+    /* 클릭 좌석 상세 팝업 */
     #inspector-card {
       position: absolute; bottom: 12px; right: 12px; width: 290px;
-      background: rgba(15, 23, 42, 0.93); border: 1px solid #3b82f6; border-radius: 12px;
-      padding: 12px 14px; font-size: 12px; z-index: 20; backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.95); border: 1px solid #3b82f6; border-radius: 12px;
+      padding: 11px 13px; font-size: 12px; z-index: 28; backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
+    .insp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+    .btn-x { background: transparent; border: none; color: #94a3b8; font-size: 15px; font-weight: 800; cursor: pointer; padding: 2px 6px; }
+
+    /* 모바일 전용 하단 네비 & 슬라이드 설정 시트 */
+    .mob-bottom-dock { display: none; }
+    #settings-sheet { display: none; }
+
     @media (max-width: 768px) {
-      .brand p { display: none; }
-      .kpi-card { max-width: calc(100% - 24px); bottom: 8px; left: 12px; padding: 9px 11px; }
-      #inspector-card { top: 8px; bottom: auto; right: 8px; width: 240px; }
+      .desk-only { display: none !important; }
+      .mob-only { display: inline-flex !important; }
+      .subbar-desktop { display: none !important; }
+
+      .topbar {
+        padding: 7px 10px 8px; flex-direction: column; align-items: stretch; gap: 7px;
+      }
+      .brand-title { font-size: 13px; }
+      .brand-sub { display: none; }
+      .plan-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1.18fr; gap: 5px; }
+      .plan-btn {
+        padding: 9px 4px; font-size: 12px; text-align: center; border-radius: 8px;
+      }
+
+      /* 모바일에서는 큰 KPI 카드를 기본 접어두고 1줄 요약 바 제공! */
+      .kpi-card { display: none; left: 10px; right: 10px; bottom: 8px; max-width: none; }
+      .kpi-card.mob-show-kpi { display: block; }
+
+      #inspector-card {
+        top: 10px; bottom: auto; left: 10px; right: 10px; width: auto;
+      }
+
+      /* 하단 고정 도크: 1줄 실측 요약 + 가로 스와이프 시점 버튼 */
+      .mob-bottom-dock {
+        display: flex; flex-direction: column; background: #0f172a; border-top: 1px solid #334155;
+        padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 30;
+      }
+      #mob-kpi-strip {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 6px 12px; background: #1e293b; border-bottom: 1px solid #334155;
+        font-size: 12px; font-weight: 700; color: #e2e8f0; cursor: pointer;
+      }
+      #mob-kpi-strip-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fde047; }
+      #mob-kpi-chevron { color: #93c5fd; font-size: 12px; white-space: nowrap; }
+
+      .mob-cam-scroll {
+        display: flex; align-items: center; gap: 6px; overflow-x: auto;
+        padding: 7px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .mob-cam-scroll::-webkit-scrollbar { display: none; }
+      .mob-cam-scroll .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 999px; flex-shrink: 0; }
+
+      /* 모바일 설정 바텀 시트 */
+      #settings-sheet {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: #1e293b; border-top: 2px solid #3b82f6; border-radius: 16px 16px 0 0;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -10px 30px rgba(0,0,0,0.55);
+      }
+      #settings-sheet.open-sheet { display: block; }
+      .sheet-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+      .sheet-grid .btn-sm, .sheet-grid .sel-ui { width: 100%; padding: 10px 12px; font-size: 13px; text-align: left; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="badge-mm">1:1 실축척 mm</span>
-      <div>
-        <h1>운중동 사무실 3D 배치 시뮬레이터 (책상 1,400×700mm · 전 좌석 이름표시)</h1>
-        <p>드래그/터치: 360° 회전 · 우클릭/두손가락: 이동 · 휠/핀치: 확대 · 책상 클릭 시 상세 정보</p>
+    <div class="brand-row">
+      <div class="brand-left">
+        <span class="badge-mm">1400×700</span>
+        <div>
+          <h1 class="brand-title">운중동 사무실 3D 배치 시뮬레이터</h1>
+          <p class="brand-sub">한손가락 드래그: 회전(평면모드는 이동) · 두손가락: 확대/축소 · 책상 터치 시 정보</p>
+        </div>
       </div>
+      <button id="btn-mob-settings" class="btn-sm mob-only" style="padding:6px 10px;background:#334155;border-color:#64748b;">⚙️ 옵션</button>
     </div>
 
-    <!-- 핵심 1안 / 2안 / 3안 원클릭 비교 탭 -->
+    <!-- 핵심 1안 / 2안 / 3안 원클릭 탭 (모바일 엄지 터치 최적화) -->
     <div class="plan-tabs">
-      <button data-plan="plan_1" class="plan-btn">기존 1안 (2+4+4+4)</button>
-      <button data-plan="plan_2" class="plan-btn bg-blue-600">우리 2안 (3+6+6 논의안)</button>
-      <button data-plan="plan_3" class="plan-btn">★ 추천 3안 (7+6 T자 최적안)</button>
-      <button data-plan="pdf_orig" class="plan-btn" style="font-size:12px;opacity:0.85;">원본도면</button>
+      <button data-plan="plan_1" class="plan-btn">기존 1안 (14석)</button>
+      <button data-plan="plan_2" class="plan-btn active-plan">우리 2안 (논의안)</button>
+      <button data-plan="plan_3" class="plan-btn">★ 추천 3안 (최적)</button>
+      <button data-plan="pdf_orig" class="plan-btn desk-only" style="font-size:12px;opacity:0.85;">원본도면</button>
 
-      <select id="sel-desk-color" class="sel-ui" title="1400x700 책상 강조 색상">
+      <select class="sel-ui sel-desk-color desk-only" title="1400x700 책상 강조 색상">
         <option value="blue" selected>🔵 책상색: 코발트 블루</option>
         <option value="yellow">🟡 책상색: 옐로우 골드</option>
         <option value="orange">🟠 책상색: 오렌지 코랄</option>
@@ -101,12 +190,13 @@
     </div>
   </header>
 
-  <div class="subbar">
+  <!-- 데스크탑 서브 툴바 -->
+  <div class="subbar-desktop">
     <div class="ctrl-row">
       <span style="font-weight:700;color:#94a3b8;">시점:</span>
-      <button data-cam="bird" class="btn-sm ring-2">전체 3D 조감도</button>
+      <button data-cam="bird" class="btn-sm">전체 3D 조감도</button>
       <button data-cam="mkt" class="btn-sm">중앙(마케팅) 3D 확대</button>
-      <button data-cam="mkt_top" class="btn-sm">중앙 평면도(이름확인)</button>
+      <button data-cam="mkt_top" class="btn-sm">중앙 이름평면도</button>
       <button data-cam="top" class="btn-sm">전체 평면도(CAD)</button>
       <button data-cam="mgmt" class="btn-sm">경영지원·대표실</button>
       <button data-cam="cs" class="btn-sm btn-warn">CS팀(병목확인)</button>
@@ -115,25 +205,37 @@
     </div>
 
     <div class="ctrl-row">
-      <button id="btn-names" class="btn-sm">👤 이름표시: 상판+공중뱃지</button>
-      <button id="btn-seated" class="btn-sm">🪑 의자: 착석중 (550mm)</button>
-      <button id="btn-cutaway" class="btn-sm">🧱 벽 높이: 단면 0.9m</button>
-      <button id="btn-rulers" class="btn-sm">📏 치수선: 켜짐</button>
+      <button id="btn-names" class="btn-sm">👤 이름표시</button>
+      <button id="btn-seated" class="btn-sm">🪑 의자 상태</button>
+      <button id="btn-cutaway" class="btn-sm">🧱 벽 높이</button>
+      <button id="btn-rulers" class="btn-sm">📏 치수선</button>
     </div>
   </div>
 
+  <!-- 메인 3D 캔버스 -->
   <div id="canvas-wrap">
     <div id="walk-banner" class="hidden">
-      🚶 실제 사람 눈높이(1.65m) 보행 모드 — <b>W / A / S / D</b> (방향키) 이동 · <b>Shift</b> 빠르게 · <b>마우스 드래그</b> 시선 회전
+      🚶 눈높이(1.65m) 보행 — 화면 드래그: 시선 회전 · 방향키/우측하단 패드: 이동
     </div>
 
-    <div class="kpi-card">
+    <!-- 모바일/터치 보행 방향키 패드 -->
+    <div id="mob-walk-pad" class="hidden">
+      <div></div>
+      <button class="pad-btn" data-walk-dir="up">▲</button>
+      <div></div>
+      <button class="pad-btn" data-walk-dir="left">◀</button>
+      <button class="pad-btn" data-walk-dir="down">▼</button>
+      <button class="pad-btn" data-walk-dir="right">▶</button>
+    </div>
+
+    <!-- KPI 카드 (데스크탑 상시 표시 / 모바일은 하단 요약바 터치 시 펼침) -->
+    <div id="kpi-card" class="kpi-card">
       <div class="kpi-title">📊 선택된 배치안 실측 진단 (책상 1,400×700mm)</div>
       <div id="kpi-plan-desc" style="color:#fde047;font-weight:700;margin-bottom:5px;">-</div>
       <div class="kpi-line"><span style="color:#94a3b8;">중앙 홀 좌석 현황:</span><span id="kpi-seats" style="font-weight:700;">-</span></div>
       <div class="kpi-line"><span style="color:#94a3b8;">섬 사이 핵심 통로:</span><span id="kpi-mkt-gap" style="font-weight:700;color:#6ee7b7;">-</span></div>
       <div class="kpi-legend">
-        <span><i class="dot" style="background:#2563eb;"></i>배정 책상(1400×700)</span>
+        <span><i class="dot" style="background:#2563eb;"></i>배정 책상</span>
         <span><i class="dot" style="background:#60a5fa;"></i>공석</span>
         <span><i class="dot" style="background:#10b981;"></i>쾌적</span>
         <span><i class="dot" style="background:#f59e0b;"></i>주의</span>
@@ -141,11 +243,54 @@
       </div>
     </div>
 
+    <!-- 클릭/터치 좌석 인스펙터 -->
     <div id="inspector-card" class="hidden">
-      <div id="insp-dept" style="color:#60a5fa;font-weight:800;margin-bottom:2px;">부서</div>
+      <div class="insp-head">
+        <div id="insp-dept" style="color:#60a5fa;font-weight:800;">부서</div>
+        <button id="btn-close-insp" class="btn-x">✕</button>
+      </div>
       <div id="insp-title" style="font-size:14px;font-weight:800;color:#fff;margin-bottom:4px;">좌석명</div>
       <div id="insp-spec" style="color:#cbd5e1;margin-bottom:2px;">-</div>
       <div id="insp-pos" style="color:#fde047;font-weight:700;">-</div>
+    </div>
+  </div>
+
+  <!-- 모바일 하단 도크 (1줄 요약 + 가로 스크롤 시점 칩) -->
+  <div class="mob-bottom-dock">
+    <div id="mob-kpi-strip">
+      <span id="mob-kpi-strip-text">우리 2안 실측 요약 로딩중...</span>
+      <span id="mob-kpi-chevron">상세 ▲</span>
+    </div>
+    <div class="mob-cam-scroll">
+      <button data-cam="mkt" class="btn-sm active-chip">중앙 3D확대</button>
+      <button data-cam="mkt_top" class="btn-sm">중앙 이름평면</button>
+      <button data-cam="bird" class="btn-sm">전체 3D조감</button>
+      <button data-cam="top" class="btn-sm">전체 평면도</button>
+      <button data-cam="cs" class="btn-sm btn-warn">CS팀 병목</button>
+      <button data-cam="mgmt" class="btn-sm">경영지원·대표실</button>
+      <button data-cam="south" class="btn-sm">웨이든·상품기획</button>
+      <button data-cam="walk" class="btn-sm btn-walk">🚶 눈높이 걷기</button>
+    </div>
+  </div>
+
+  <!-- 모바일 슬라이드업 설정 시트 -->
+  <div id="settings-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:14px;font-weight:800;color:#fff;">⚙️ 모바일 보기 옵션</span>
+      <button id="btn-close-settings" class="btn-sm" style="padding:4px 10px;">닫기 ✕</button>
+    </div>
+    <div class="sheet-grid">
+      <select class="sel-ui sel-desk-color">
+        <option value="blue" selected>🔵 책상 강조색: 코발트 블루 (기본)</option>
+        <option value="yellow">🟡 책상 강조색: 옐로우 골드</option>
+        <option value="orange">🟠 책상 강조색: 오렌지 코랄</option>
+        <option value="emerald">🟢 책상 강조색: 에메랄드</option>
+      </select>
+      <button id="mob-btn-names" class="btn-sm">👤 이름표시: 책상 상판 인쇄만 (깔끔)</button>
+      <button id="mob-btn-seated" class="btn-sm">🪑 의자 상태: 착석중 (550mm)</button>
+      <button id="mob-btn-cutaway" class="btn-sm">🧱 벽 높이: 단면 0.9m (투시)</button>
+      <button id="mob-btn-rulers" class="btn-sm">📏 통로 치수선: 켜짐</button>
+      <button id="mob-btn-pdf" data-plan="pdf_orig" class="btn-sm">📄 참고: 원본 PDF 가로형 배치 보기</button>
     </div>
   </div>
 
@@ -82838,11 +82983,11 @@ const {
   WebGLRenderer, PCFSoftShadowMap, ACESFilmicToneMapping, Scene, Color, PerspectiveCamera, OrthographicCamera,
   HemisphereLight, DirectionalLight, PlaneGeometry, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial,
   Mesh, GridHelper, Group, CanvasTexture, SRGBColorSpace, SpriteMaterial, Sprite, BoxGeometry, CylinderGeometry,
-  Raycaster, Vector2, Vector3
+  Raycaster, Vector2, Vector3, TOUCH
 } = THREE;
 
-// sim_app.js — 1:1 Millimeter 3D Office Space Simulator (1 Three.js unit = 1 meter = 1000 mm)
-// Supports Plan 1 (기존 1안), Plan 2 (우리 2안), Plan 3 (★ 추천 3안), vivid 1400x700 desk colors, and full seat name labels.
+// sim_app.js — 1:1 Millimeter 3D Office Space Simulator (Mobile + Desktop Optimized)
+// Supports Plan 1 (기존 1안), Plan 2 (우리 2안), Plan 3 (★ 추천 3안), vivid 1400x700 desk colors, crisp seat names, and touch UX.
 
 const DATA = {
   "building": {
@@ -85081,19 +85226,20 @@ const cz0 = BD * 0.5;
 const wx = (xmm) => xmm * MM - cx0;
 const wz = (zmm) => zmm * MM - cz0;
 
+const isMobileInit = () => window.innerWidth <= 768;
 const initialHash = (window.location.hash || '').replace('#', '');
 const validVariants = Object.keys(DATA.marketing_variants);
 
 let state = {
   mktVariant: validVariants.includes(initialHash) ? initialHash : 'plan_2',
-  deskTheme: 'blue',     // 'blue' | 'yellow' | 'orange' | 'emerald'
-  nameMode: 'both',      // 'both' (tabletop + floating badge) | 'top' (tabletop only) | 'off'
-  mktGapMm: 1380,        // Optional fine-tuning slider for Plan 1
-  seatedMode: true,      // true = chairs pulled out (550mm occupied), false = tucked in
-  cutawayWalls: true,    // Start with cutaway walls (0.92m) so ALL rooms & 1400x700 desks are unobstructed!
+  deskTheme: 'blue',                         // 'blue' | 'yellow' | 'orange' | 'emerald'
+  nameMode: isMobileInit() ? 'top' : 'both', // On mobile, crisp tabletop print avoids floating-pill clutter!
+  seatedMode: true,
+  cutawayWalls: true,
   showRulers: true,
-  showLabels: true,
   walkMode: false,
+  currentCamPreset: isMobileInit() ? 'mkt' : 'bird',
+  kpiExpanded: false,
 };
 
 const DESK_PALETTES = {
@@ -85116,11 +85262,10 @@ const scene = new Scene();
 scene.background = new Color('#d5deea');
 
 // Cameras: Perspective + Orthographic Top-Down CAD
-const perspCam = new PerspectiveCamera(45, 16 / 9, 0.1, 120);
-perspCam.position.set(0.5, 18.8, 16.8);
-
-let orthoFrustum = 12.2;
-const orthoCam = new OrthographicCamera(-orthoFrustum, orthoFrustum, orthoFrustum, -orthoFrustum, 0.1, 100);
+const perspCam = new PerspectiveCamera(45, 1, 0.1, 140);
+let orthoBaseHalfH = 11.2;
+let orthoBaseHalfW = 11.6;
+const orthoCam = new OrthographicCamera(-12, 12, 12, -12, 0.1, 100);
 orthoCam.position.set(0, 32, 0.001);
 orthoCam.lookAt(0, 0, 0);
 
@@ -85129,17 +85274,20 @@ const controls = new OrbitControls(perspCam, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI * 0.485;
-controls.minDistance = 1.5;
-controls.maxDistance = 42;
-controls.target.set(0.5, 0.4, -0.4);
+controls.minDistance = 1.4;
+controls.maxDistance = 52;
+controls.rotateSpeed = 0.78;
+controls.panSpeed = 0.9;
+controls.zoomSpeed = 1.0;
+controls.touches = { ONE: TOUCH.ROTATE, TWO: TOUCH.DOLLY_PAN };
 
 // Architectural Lighting
-scene.add(new HemisphereLight(0xf8fbff, 0xcbd5e1, 1.2));
+scene.add(new HemisphereLight(0xf8fbff, 0xcbd5e1, 1.22));
 
 const sun = new DirectionalLight(0xfffaf0, 1.45);
 sun.position.set(11, 24, 13);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(isMobileInit() ? 1024 : 2048, isMobileInit() ? 1024 : 2048);
 sun.shadow.camera.left = -16;
 sun.shadow.camera.right = 16;
 sun.shadow.camera.top = 15;
@@ -85153,7 +85301,6 @@ const fill = new DirectionalLight(0xdbeafe, 0.48);
 fill.position.set(-14, 15, -10);
 scene.add(fill);
 
-// Exterior context slab & 1m grid
 const ground = new Mesh(
   new PlaneGeometry(60, 60),
   new MeshStandardMaterial({ color: 0xc9d3e0, roughness: 0.95 })
@@ -85167,7 +85314,6 @@ const gridHelper = new GridHelper(36, 36, 0x94a3b8, 0xb8c4d4);
 gridHelper.position.y = -0.025;
 scene.add(gridHelper);
 
-// Shared Materials
 const mats = {
   wallSolid: new MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.72 }),
   wallCap: new MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }),
@@ -85207,17 +85353,18 @@ const fixedTopPlanes = [];
 let mktTopPlanes = [];
 
 function makeTextSprite(lines, opts = {}) {
+  const mobFactor = isMobileInit() ? 0.78 : 1.0;
   const bg = opts.bg || 'rgba(15, 23, 42, 0.88)';
   const fg = opts.fg || '#ffffff';
   const border = opts.border || 'rgba(255,255,255,0.25)';
   const fontSize = opts.fontSize || 24;
-  const scale = opts.scale || 0.0075;
+  const scale = (opts.scale || 0.0072) * mobFactor;
 
   const cvs = document.createElement('canvas');
   const ctx = cvs.getContext('2d');
   ctx.font = `700 ${fontSize}px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
-  const padX = 18, padY = 10, lineH = fontSize * 1.26;
-  let maxW = 54;
+  const padX = 16, padY = 9, lineH = fontSize * 1.24;
+  let maxW = 48;
   for (const ln of lines) maxW = Math.max(maxW, ctx.measureText(ln).width);
   const w = Math.ceil(maxW + padX * 2);
   const h = Math.ceil(lines.length * lineH + padY * 2);
@@ -85246,12 +85393,12 @@ function makeTextSprite(lines, opts = {}) {
   return sp;
 }
 
-// Bake crisp vivid color + dark border + colleague name + `1400×700` directly onto each desk tabletop!
+// Ultra-crisp high-res desk tabletop texture so pinch-zooming on mobile shows razor-sharp Korean names!
 function makeDeskTopTexture(d) {
   const pal = DESK_PALETTES[state.deskTheme] || DESK_PALETTES.blue;
   const isHoriz = d.sx >= d.sz;
-  const W = isHoriz ? 512 : 280;
-  const H = isHoriz ? 256 : 560;
+  const W = isHoriz ? 768 : 420;
+  const H = isHoriz ? 384 : 840;
   const cvs = document.createElement('canvas');
   cvs.width = W;
   cvs.height = H;
@@ -85262,40 +85409,39 @@ function makeDeskTopTexture(d) {
   ctx.fillRect(0, 0, W, H);
 
   // Vivid inner fill
-  const b = 12;
+  const b = 18;
   ctx.fillStyle = d.empty ? pal.fillEmpty : pal.fill;
   ctx.fillRect(b, b, W - b * 2, H - b * 2);
 
-  // Dashed outline for empty/unassigned desks so they are unmistakable
   if (d.empty) {
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
-    ctx.lineWidth = 5;
-    ctx.setLineDash([14, 10]);
-    ctx.strokeRect(b + 10, b + 10, W - (b + 10) * 2, H - (b + 10) * 2);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.58)';
+    ctx.lineWidth = 7;
+    ctx.setLineDash([20, 14]);
+    ctx.strokeRect(b + 14, b + 14, W - (b + 14) * 2, H - (b + 14) * 2);
     ctx.setLineDash([]);
   } else {
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(b + 4, b + 4, W - (b + 4) * 2, H - (b + 4) * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(b + 6, b + 6, W - (b + 6) * 2, H - (b + 6) * 2);
   }
 
   if (state.nameMode !== 'off') {
     const label = d.person || d.dept;
     ctx.fillStyle = d.empty ? '#0f172a' : pal.text;
-    const mainFont = isHoriz ? (label.length > 5 ? 50 : 62) : (label.length > 4 ? 42 : 54);
+    const mainFont = isHoriz ? (label.length > 5 ? 82 : 104) : (label.length > 4 ? 72 : 98);
     ctx.font = `800 ${mainFont}px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, W * 0.5, H * 0.46);
+    ctx.fillText(label, W * 0.5, H * 0.45);
 
-    ctx.fillStyle = d.empty ? 'rgba(15,23,42,0.75)' : pal.sub;
-    ctx.font = `700 ${isHoriz ? 26 : 24}px "Malgun Gothic", sans-serif`;
-    ctx.fillText('1400×700', W * 0.5, H * 0.46 + mainFont * 0.78);
+    ctx.fillStyle = d.empty ? 'rgba(15,23,42,0.78)' : pal.sub;
+    ctx.font = `700 ${isHoriz ? 38 : 36}px "Malgun Gothic", sans-serif`;
+    ctx.fillText('1400×700', W * 0.5, H * 0.45 + mainFont * 0.78);
   }
 
   const tex = new CanvasTexture(cvs);
   tex.colorSpace = SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   return tex;
 }
 
@@ -85315,14 +85461,17 @@ function buildZones() {
     slab.receiveShadow = true;
     rootGroup.add(slab);
 
-    const sp = makeTextSprite([z.name, z.dim_label], {
+    // Skip minor corridor/WC badges on small mobile screens to keep view crystal clear
+    if (isMobileInit() && (z.id.startsWith('corridor') || z.id.startsWith('wc_'))) continue;
+
+    const lines = isMobileInit() ? [z.name] : [z.name, z.dim_label];
+    const sp = makeTextSprite(lines, {
       bg: 'rgba(30, 41, 59, 0.78)',
       fg: '#f8fafc',
-      fontSize: 22,
-      scale: 0.0062,
+      fontSize: 21,
+      scale: 0.0058,
     });
-    // Offset marketing room label slightly north so it doesn't sit on top of desks
-    const labelZ = z.id === 'marketing' ? wz(4100) : cz;
+    const labelZ = z.id === 'marketing' ? wz(3950) : cz;
     sp.position.set(cx, 0.12, labelZ);
     roomLabelGroup.add(sp);
   }
@@ -85371,7 +85520,7 @@ function rebuildWalls() {
   }
 }
 
-// 3. Build 1:1 1400 x 700 x 720 mm Desk + Vivid Named Top + Monitor + Chair!
+// 3. Build 1400 x 700 x 720 mm Desk Unit
 function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hitList) {
   const g = new Group();
   const sx = d.sx * MM;
@@ -85379,14 +85528,12 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
   const h = 0.72;
   g.position.set(wx(d.cx), 0, wz(d.cz));
 
-  // Base 3D tabletop slab
   const slab = new Mesh(new BoxGeometry(sx - 0.004, 0.030, sz - 0.004), mats.deskBorder);
   slab.position.y = h - 0.016;
   slab.castShadow = true;
   slab.receiveShadow = true;
   g.add(slab);
 
-  // High-contrast textured top surface (shows vivid color + crisp border + person name + 1400x700!)
   const topTex = makeDeskTopTexture(d);
   const topMat = new MeshBasicMaterial({ map: topTex });
   const topPlane = new Mesh(new PlaneGeometry(sx - 0.004, sz - 0.004), topMat);
@@ -85397,13 +85544,12 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
     title: d.person ? `${d.person} 좌석` : `${d.dept} 좌석`,
     dept: d.dept,
     spec: `책상 실축척: 1,400 × 700 × 720 mm${d.empty ? ' (미배정 공석)' : ''}`,
-    pos: `도면 중심좌표: (${Math.round(d.cx).toLocaleString()} mm, ${Math.round(d.cz).toLocaleString()} mm)`,
+    pos: `도면 중심좌표: (${Math.round(d.cx).toLocaleString()}, ${Math.round(d.cz).toLocaleString()}) mm`,
   };
   hitList.push(topPlane);
   topPlaneList.push({ mesh: topPlane, desk: d });
   g.add(topPlane);
 
-  // Subtle floor footprint shadow
   const foot = new Mesh(
     new BoxGeometry(sx - 0.01, 0.005, sz - 0.01),
     new MeshBasicMaterial({ color: 0x1e3a8a, transparent: true, opacity: 0.18 })
@@ -85411,7 +85557,6 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
   foot.position.y = 0.003;
   g.add(foot);
 
-  // 4 Steel Legs
   const lx = sx * 0.5 - 0.045;
   const lz = sz * 0.5 - 0.045;
   for (const [px, pz] of [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]]) {
@@ -85427,17 +85572,15 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
   else if (d.facing === 'E') { dirX = 1; rotY = Math.PI * 0.5; }
   else if (d.facing === 'W') { dirX = -1; rotY = -Math.PI * 0.5; }
 
-  // Low front modesty screen
   const scrW = (d.facing === 'N' || d.facing === 'S') ? sx - 0.08 : 0.022;
   const scrD = (d.facing === 'N' || d.facing === 'S') ? 0.022 : sz - 0.08;
-  const scr = new Mesh(new BoxGeometry(scrW, 0.24, scrD), mats.deskScreen);
-  scr.position.set(dirX * (sx * 0.5 - 0.02), h + 0.12, dirZ * (sz * 0.5 - 0.02));
+  const scr = new Mesh(new BoxGeometry(scrW, 0.11, scrD), mats.deskScreen);
+  scr.position.set(dirX * (sx * 0.5 - 0.02), h + 0.055, dirZ * (sz * 0.5 - 0.02));
   g.add(scr);
 
-  // Monitor (placed near front edge so center name print on desk remains unobstructed!)
   if (!d.empty) {
     const monGroup = new Group();
-    const monOffset = (d.facing === 'N' || d.facing === 'S') ? sz * 0.34 : sx * 0.34;
+    const monOffset = (d.facing === 'N' || d.facing === 'S') ? sz * 0.35 : sx * 0.35;
     monGroup.position.set(dirX * monOffset, h, dirZ * monOffset);
     monGroup.rotation.y = rotY;
     const stand = new Mesh(new BoxGeometry(0.05, 0.12, 0.05), mats.monitorBody);
@@ -85452,7 +85595,6 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
     g.add(monGroup);
   }
 
-  // Office Chair (tucked in if empty seat, pulled out 550mm if seatedMode!)
   const chair = new Group();
   const cMat = d.empty ? mats.chairEmpty : (d.badge_red ? mats.chairRed : mats.chairSeat);
   const seat = new Mesh(new BoxGeometry(0.47, 0.06, 0.46), cMat);
@@ -85474,7 +85616,6 @@ function createDeskUnit(d, targetGroup, chairList, spriteList, topPlaneList, hit
   g.add(chair);
   chairList.push({ chair, halfDepth, dirX, dirZ, empty: !!d.empty });
 
-  // Floating 3D Name Badge (for oblique & eye-level viewing!)
   if (d.person) {
     const isRealPerson = !d.person.startsWith('영업 ') && !d.person.startsWith('웨이든 ') && !d.person.startsWith('상품기획 ') && !d.person.startsWith('CS ');
     if (isRealPerson) {
@@ -85559,9 +85700,11 @@ function buildProps() {
       const scanner = new Mesh(new BoxGeometry(sx * 0.96, h * 0.14, sz * 0.94), mats.printerTop);
       scanner.position.y = h * 0.89;
       pg.add(body, scanner);
-      const sp = makeTextSprite([p.label], { bg: 'rgba(30, 64, 175, 0.85)', fontSize: 18, scale: 0.0046 });
-      sp.position.set(0, h + 0.28, 0);
-      pg.add(sp);
+      if (!isMobileInit()) {
+        const sp = makeTextSprite([p.label], { bg: 'rgba(30, 64, 175, 0.85)', fontSize: 18, scale: 0.0046 });
+        sp.position.set(0, h + 0.28, 0);
+        pg.add(sp);
+      }
       fixedFurnGroup.add(pg);
     } else {
       const y0 = (p.y0 || 0) * MM;
@@ -85571,7 +85714,7 @@ function buildProps() {
       m.castShadow = p.type !== 'whiteboard';
       m.receiveShadow = true;
       fixedFurnGroup.add(m);
-      if (p.label && p.type !== 'column') {
+      if (p.label && p.type !== 'column' && !isMobileInit()) {
         const sp = makeTextSprite([p.label], { bg: 'rgba(51, 65, 85, 0.84)', fontSize: 17, scale: 0.0045 });
         sp.position.set(cx, y0 + h + 0.22, cz);
         fixedFurnGroup.add(sp);
@@ -85580,7 +85723,7 @@ function buildProps() {
   }
 }
 
-// 5. Rebuild Central Marketing Variant (`plan_1`, `plan_2`, `plan_3`, `pdf_orig`) & Clearance Rulers!
+// 5. Rebuild Central Marketing Variant & Rulers
 function rebuildMarketingAndRulers() {
   while (dynamicMktGroup.children.length) dynamicMktGroup.remove(dynamicMktGroup.children[0]);
   while (rulerGroup.children.length) rulerGroup.remove(rulerGroup.children[0]);
@@ -85609,16 +85752,20 @@ function rebuildMarketingAndRulers() {
     pm.castShadow = true;
     dynamicMktGroup.add(pm);
 
-    const sp = makeTextSprite([partition.label], { bg: 'rgba(24,24,27,0.92)', fg: '#fde047', fontSize: 19, scale: 0.0048 });
-    sp.position.set(mx + len * 0.28, h + 0.22, mz);
-    dynamicMktGroup.add(sp);
+    if (!isMobileInit()) {
+      const sp = makeTextSprite([partition.label], { bg: 'rgba(24,24,27,0.92)', fg: '#fde047', fontSize: 18, scale: 0.0046 });
+      sp.position.set(mx + len * 0.28, h + 0.22, mz);
+      dynamicMktGroup.add(sp);
+    }
   }
 
   const statusColors = {
-    good: { hex: 0x10b981, bg: 'rgba(6, 95, 70, 0.92)', border: '#6ee7b7' },
-    warn: { hex: 0xf59e0b, bg: 'rgba(146, 64, 14, 0.94)', border: '#fcd34d' },
+    good: { hex: 0x10b981, bg: 'rgba(6, 95, 70, 0.93)', border: '#6ee7b7' },
+    warn: { hex: 0xf59e0b, bg: 'rgba(146, 64, 14, 0.95)', border: '#fcd34d' },
     tight: { hex: 0xef4444, bg: 'rgba(153, 27, 27, 0.95)', border: '#fca5a5' },
   };
+
+  const mob = isMobileInit();
 
   for (const r of rulers) {
     const x1 = wx(r.x1), z1 = wz(r.z1);
@@ -85629,8 +85776,8 @@ function rebuildMarketingAndRulers() {
     const st = statusColors[r.status] || statusColors.good;
 
     const bar = new Mesh(
-      new BoxGeometry(Math.max(0.05, len), 0.018, 0.15),
-      new MeshBasicMaterial({ color: st.hex, transparent: true, opacity: 0.85 })
+      new BoxGeometry(Math.max(0.05, len), 0.018, 0.16),
+      new MeshBasicMaterial({ color: st.hex, transparent: true, opacity: 0.86 })
     );
     bar.position.set((x1 + x2) * 0.5, 0.015, (z1 + z2) * 0.5);
     bar.rotation.y = -Math.atan2(dz, dx);
@@ -85651,16 +85798,20 @@ function rebuildMarketingAndRulers() {
       rulerGroup.add(tick);
     }
 
-    const activeVal = state.seatedMode ? `착석후 ${r.seated_gap.toLocaleString()}mm` : `책상간 ${r.desk_gap.toLocaleString()}mm`;
-    const shortName = r.label.split(':')[0];
-    const sp = makeTextSprite([`${shortName}`, `${r.desk_gap.toLocaleString()}mm (${activeVal})`], {
+    // Concise, crystal-clear pill on mobile so badges NEVER overlap each other!
+    const activeNum = state.seatedMode ? r.seated_gap : r.desk_gap;
+    const badgeLines = mob
+      ? [`${r.desk_gap.toLocaleString()} (착석 ${r.seated_gap.toLocaleString()})`]
+      : [`${r.label.split(':')[0]}`, `${r.desk_gap.toLocaleString()}mm (${state.seatedMode ? '착석후' : '책상간'} ${activeNum.toLocaleString()}mm)`];
+
+    const sp = makeTextSprite(badgeLines, {
       bg: st.bg,
       fg: '#ffffff',
       border: st.border,
-      fontSize: 19,
-      scale: 0.0048,
+      fontSize: mob ? 22 : 19,
+      scale: mob ? 0.0068 : 0.0048,
     });
-    sp.position.set((x1 + x2) * 0.5, 0.38, (z1 + z2) * 0.5);
+    sp.position.set((x1 + x2) * 0.5, 0.36, (z1 + z2) * 0.5);
     rulerGroup.add(sp);
   }
 
@@ -85690,17 +85841,132 @@ function updateChairPositions() {
 function updateSummaryKPIs(variantObj, mktDesks, rulers) {
   const occupiedMkt = mktDesks.filter((d) => !d.empty).length;
   const emptyMkt = mktDesks.filter((d) => d.empty).length;
+  const mktR = rulers.find((r) => r.label.includes('통로1') || r.label.includes('중앙통로') || r.label.includes('블록 사이'));
+
   const kpiPlan = document.getElementById('kpi-plan-desc');
   const kpiSeats = document.getElementById('kpi-seats');
   const kpiMkt = document.getElementById('kpi-mkt-gap');
+  const mobStrip = document.getElementById('mob-kpi-strip-text');
+
   if (kpiPlan) kpiPlan.textContent = variantObj.summary || variantObj.title;
   if (kpiSeats) {
-    kpiSeats.textContent = `중앙 책상 ${mktDesks.length}개 (착석 ${occupiedMkt}명${emptyMkt ? ` + 공석 ${emptyMkt}개` : ' · 공석 0개'})`;
+    kpiSeats.textContent = `중앙 책상 ${mktDesks.length}개 (착석 ${occupiedMkt}명${emptyMkt ? ` + 공석 ${emptyMkt}개` : ' · 공석 0'})`;
   }
-  const mktR = rulers.find((r) => r.label.includes('통로1') || r.label.includes('중앙통로') || r.label.includes('블록 사이'));
   if (kpiMkt && mktR) {
-    kpiMkt.textContent = `책상간 ${mktR.desk_gap.toLocaleString()}mm / 양쪽착석 틈 ${mktR.seated_gap.toLocaleString()}mm`;
+    kpiMkt.textContent = `책상간 ${mktR.desk_gap.toLocaleString()}mm / 착석틈 ${mktR.seated_gap.toLocaleString()}mm`;
   }
+  if (mobStrip && mktR) {
+    const pShort = state.mktVariant === 'plan_1' ? '1안' : state.mktVariant === 'plan_2' ? '우리 2안' : state.mktVariant === 'plan_3' ? '★추천 3안' : '원본';
+    mobStrip.textContent = `${pShort}: ${mktDesks.length}석(${occupiedMkt}명${emptyMkt ? `+공석${emptyMkt}` : ''}) · 통로 ${mktR.desk_gap.toLocaleString()} (착석 ${mktR.seated_gap.toLocaleString()}mm)`;
+  }
+}
+
+// Portrait-aware projection updater so narrow phone screens NEVER clip left/right edges of the office!
+function syncProjection() {
+  const w = canvasWrap.clientWidth || window.innerWidth;
+  const h = canvasWrap.clientHeight || Math.max(360, window.innerHeight - 130);
+  renderer.setSize(w, h);
+  const aspect = w / Math.max(1, h);
+
+  perspCam.aspect = aspect;
+  // Widen vertical FOV slightly on narrow portrait screens so horizontal FOV stays comfortable!
+  perspCam.fov = aspect < 1.0 ? Math.min(66, 45 / Math.pow(aspect, 0.42)) : 45;
+  perspCam.updateProjectionMatrix();
+
+  // Fit BOTH width (orthoBaseHalfW) and height (orthoBaseHalfH) inside any portrait or landscape screen!
+  const halfH = Math.max(orthoBaseHalfH, orthoBaseHalfW / aspect);
+  const halfW = halfH * aspect;
+  orthoCam.left = -halfW;
+  orthoCam.right = halfW;
+  orthoCam.top = halfH;
+  orthoCam.bottom = -halfH;
+  orthoCam.updateProjectionMatrix();
+}
+
+// Camera Presets & 1st-Person Walkthrough (`WASD` + Mobile Touch Pad!)
+const keysDown = new Set();
+const touchWalk = { fwd: 0, right: 0 };
+let walkYaw = 0, walkPitch = -0.08;
+let isDraggingWalk = false, lastMX = 0, lastMY = 0;
+
+function setCameraPreset(name) {
+  state.currentCamPreset = name;
+  state.walkMode = false;
+  document.getElementById('walk-banner').classList.add('hidden');
+  document.getElementById('mob-walk-pad').classList.add('hidden');
+  controls.enabled = true;
+
+  const w = canvasWrap.clientWidth || window.innerWidth;
+  const h = canvasWrap.clientHeight || window.innerHeight;
+  const aspect = w / Math.max(1, h);
+  const distScale = aspect < 1.0 ? Math.min(1.48, 1.0 / Math.pow(aspect, 0.38)) : 1.0;
+
+  if (name === 'top') {
+    activeCam = orthoCam;
+    controls.object = orthoCam;
+    orthoBaseHalfW = 11.4;
+    orthoBaseHalfH = 10.6;
+    syncProjection();
+    orthoCam.position.set(0, 32, 0.001);
+    orthoCam.zoom = 1.0;
+    orthoCam.updateProjectionMatrix();
+    controls.target.set(0, 0, 0);
+    controls.enableRotate = false;
+    // Map-style 1-finger pan on mobile when in 2D plan view!
+    controls.touches = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_PAN };
+  } else if (name === 'mkt_top') {
+    activeCam = orthoCam;
+    controls.object = orthoCam;
+    orthoBaseHalfW = 5.8;
+    orthoBaseHalfH = 4.6;
+    syncProjection();
+    orthoCam.position.set(wx(12000), 32, wz(7300) + 0.001);
+    orthoCam.zoom = 1.0;
+    orthoCam.updateProjectionMatrix();
+    controls.target.set(wx(12000), 0, wz(7300));
+    controls.enableRotate = false;
+    controls.touches = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_PAN };
+  } else {
+    activeCam = perspCam;
+    controls.object = perspCam;
+    controls.enableRotate = true;
+    controls.touches = { ONE: TOUCH.ROTATE, TWO: TOUCH.DOLLY_PAN };
+
+    if (name === 'bird') {
+      perspCam.position.set(0.5, 19.2 * distScale, 17.2 * distScale);
+      controls.target.set(0.3, 0.2, -0.3);
+    } else if (name === 'mkt') {
+      perspCam.position.set(wx(12200), 9.8 * distScale, wz(7300) + 8.2 * distScale);
+      controls.target.set(wx(12200), 0.35, wz(7150));
+    } else if (name === 'mgmt') {
+      perspCam.position.set(wx(11000), 6.8 * distScale, wz(1500) + 4.8 * distScale);
+      controls.target.set(wx(11000), 0.5, wz(1500));
+    } else if (name === 'cs') {
+      perspCam.position.set(wx(4200), 7.2 * distScale, wz(6400) + 5.0 * distScale);
+      controls.target.set(wx(2200), 0.5, wz(6400));
+    } else if (name === 'south') {
+      perspCam.position.set(wx(16500), 8.6 * distScale, wz(15600) + 6.2 * distScale);
+      controls.target.set(wx(16200), 0.5, wz(15600));
+    } else if (name === 'walk') {
+      state.walkMode = true;
+      controls.enabled = false;
+      if (state.cutawayWalls) {
+        state.cutawayWalls = false;
+        updateToggleLabels();
+        rebuildWalls();
+      }
+      perspCam.position.set(wx(9200), 1.65, wz(11100));
+      walkYaw = -0.38;
+      walkPitch = -0.05;
+      document.getElementById('walk-banner').classList.remove('hidden');
+      document.getElementById('mob-walk-pad').classList.remove('hidden');
+    }
+  }
+  controls.update();
+
+  document.querySelectorAll('[data-cam]').forEach((b) => {
+    b.classList.toggle('active-chip', b.dataset.cam === name);
+  });
 }
 
 // Initialize Scene
@@ -85710,110 +85976,88 @@ for (const d of DATA.fixed_desks) {
   createDeskUnit(d, fixedFurnGroup, fixedChairs, fixedNameSprites, fixedTopPlanes, fixedInteractables);
 }
 buildProps();
-rebuildMarketingAndRulers();
 
-// Sync active Plan button highlight on load
 function setPlanVariant(planKey) {
   state.mktVariant = planKey;
   try { history.replaceState(null, '', `#${planKey}`); } catch (_) {}
   document.querySelectorAll('[data-plan]').forEach((btn) => {
-    const active = btn.dataset.plan === planKey;
-    btn.classList.toggle('bg-blue-600', active);
-    btn.classList.toggle('text-white', active);
-    btn.classList.toggle('ring-2', active);
-    btn.classList.toggle('ring-amber-300', active);
-    btn.classList.toggle('bg-slate-800', !active);
-    btn.classList.toggle('text-slate-300', !active);
+    btn.classList.toggle('active-plan', btn.dataset.plan === planKey);
   });
   rebuildMarketingAndRulers();
 }
-setPlanVariant(state.mktVariant);
 
-// Camera Presets & 1st-Person Walkthrough Mode (`WASD` at 1.65m human eye height!)
-const keysDown = new Set();
-let walkYaw = 0, walkPitch = -0.08;
-let isDraggingWalk = false, lastMX = 0, lastMY = 0;
+function updateToggleLabels() {
+  const nameLabels = {
+    both: '👤 이름표시: 상판 + 공중뱃지',
+    top: '👤 이름표시: 책상 상판 인쇄만 (깔끔)',
+    off: '👤 이름표시: 숨김',
+  };
+  const seatedTxt = state.seatedMode ? '🪑 의자 상태: 착석중 (550mm)' : '🪑 의자 상태: 넣음 (공석)';
+  const cutTxt = state.cutawayWalls ? '🧱 벽 높이: 단면 0.9m (투시)' : '🧱 벽 높이: 실제 2.7m';
+  const rulTxt = state.showRulers ? '📏 통로 치수선: 켜짐' : '📏 통로 치수선: 꺼짐';
 
-function setCameraPreset(name) {
-  state.walkMode = false;
-  document.getElementById('walk-banner').classList.add('hidden');
-  controls.enabled = true;
-
-  if (name === 'top') {
-    activeCam = orthoCam;
-    controls.object = orthoCam;
-    orthoCam.position.set(0, 32, 0.001);
-    orthoCam.zoom = 1.05;
-    orthoCam.updateProjectionMatrix();
-    controls.target.set(0.3, 0, -0.3);
-    controls.enableRotate = false;
-  } else {
-    activeCam = perspCam;
-    controls.object = perspCam;
-    controls.enableRotate = true;
-    if (name === 'bird') {
-      perspCam.position.set(0.5, 19.2, 17.2);
-      controls.target.set(0.3, 0.3, -0.4);
-    } else if (name === 'mkt') {
-      perspCam.position.set(wx(12200), 8.5, wz(14400));
-      controls.target.set(wx(12100), 0.5, wz(7100));
-    } else if (name === 'mkt_top') {
-      activeCam = orthoCam;
-      controls.object = orthoCam;
-      orthoCam.position.set(wx(12200), 32, wz(7200) + 0.001);
-      orthoCam.zoom = 2.05;
-      orthoCam.updateProjectionMatrix();
-      controls.target.set(wx(12200), 0, wz(7200));
-      controls.enableRotate = false;
-    } else if (name === 'mgmt') {
-      perspCam.position.set(wx(10500), 6.5, wz(5600));
-      controls.target.set(wx(10500), 0.6, wz(1500));
-    } else if (name === 'cs') {
-      perspCam.position.set(wx(5200), 7.2, wz(10800));
-      controls.target.set(wx(2600), 0.6, wz(6400));
-    } else if (name === 'south') {
-      perspCam.position.set(wx(16500), 8.5, wz(21200));
-      controls.target.set(wx(16200), 0.6, wz(15500));
-    } else if (name === 'walk') {
-      state.walkMode = true;
-      controls.enabled = false;
-      if (state.cutawayWalls) {
-        state.cutawayWalls = false;
-        document.getElementById('btn-cutaway').textContent = '🧱 벽 높이: 실제 2.7m';
-        rebuildWalls();
-      }
-      perspCam.position.set(wx(9200), 1.65, wz(11100));
-      walkYaw = -0.38;
-      walkPitch = -0.06;
-      document.getElementById('walk-banner').classList.remove('hidden');
-    }
+  for (const id of ['btn-names', 'mob-btn-names']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = nameLabels[state.nameMode];
   }
-  controls.update();
+  for (const id of ['btn-seated', 'mob-btn-seated']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = seatedTxt;
+  }
+  for (const id of ['btn-cutaway', 'mob-btn-cutaway']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = cutTxt;
+  }
+  for (const id of ['btn-rulers', 'mob-btn-rulers']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = rulTxt;
+  }
 }
 
-// Raycaster Click Inspection
-const raycaster = new Raycaster();
-const pointer = new Vector2();
+syncProjection();
+setPlanVariant(state.mktVariant);
+updateToggleLabels();
+setCameraPreset(state.currentCamPreset);
+
+// Tap vs Drag Detection so Orbit/Pan dragging on mobile NEVER accidentally triggers popups!
+let downX = 0, downY = 0, downTime = 0;
+
 renderer.domElement.addEventListener('pointerdown', (e) => {
+  downX = e.clientX;
+  downY = e.clientY;
+  downTime = performance.now();
   if (state.walkMode) {
     isDraggingWalk = true;
     lastMX = e.clientX;
     lastMY = e.clientY;
-    return;
   }
+});
+
+renderer.domElement.addEventListener('pointerup', (e) => {
+  isDraggingWalk = false;
+  if (state.walkMode) return;
+  const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+  const elapsed = performance.now() - downTime;
+  if (dist > 8 || elapsed > 380) return; // Ignore drags/pinches!
+
   const rect = renderer.domElement.getBoundingClientRect();
-  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  const pointer = new Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  const raycaster = new Raycaster();
   raycaster.setFromCamera(pointer, activeCam);
   const hits = raycaster.intersectObjects([...fixedInteractables, ...mktInteractables], false);
+  const box = document.getElementById('inspector-card');
   if (hits.length > 0 && hits[0].object.userData.info) {
     const inf = hits[0].object.userData.info;
-    const box = document.getElementById('inspector-card');
     box.classList.remove('hidden');
     document.getElementById('insp-title').textContent = inf.title;
     document.getElementById('insp-dept').textContent = inf.dept;
     document.getElementById('insp-spec').textContent = inf.spec;
     document.getElementById('insp-pos').textContent = inf.pos;
+  } else {
+    box.classList.add('hidden');
   }
 });
 
@@ -85823,78 +86067,103 @@ window.addEventListener('pointermove', (e) => {
     const dy = e.clientY - lastMY;
     lastMX = e.clientX;
     lastMY = e.clientY;
-    walkYaw -= dx * 0.004;
-    walkPitch = Math.max(-1.1, Math.min(0.9, walkPitch - dy * 0.004));
+    walkYaw -= dx * 0.0045;
+    walkPitch = Math.max(-1.05, Math.min(0.85, walkPitch - dy * 0.0045));
   }
 });
-window.addEventListener('pointerup', () => { isDraggingWalk = false; });
+window.addEventListener('pointercancel', () => { isDraggingWalk = false; });
 window.addEventListener('keydown', (e) => keysDown.add(e.code));
 window.addEventListener('keyup', (e) => keysDown.delete(e.code));
 
-// Wire UI Controls
+// Wire UI Buttons
 document.querySelectorAll('[data-plan]').forEach((btn) => {
   btn.addEventListener('click', () => setPlanVariant(btn.dataset.plan));
 });
 
 document.querySelectorAll('[data-cam]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('ring-2', 'ring-blue-400'));
-    btn.classList.add('ring-2', 'ring-blue-400');
-    setCameraPreset(btn.dataset.cam);
+  btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+});
+
+document.querySelectorAll('.sel-desk-color').forEach((sel) => {
+  sel.addEventListener('change', (e) => {
+    state.deskTheme = e.target.value;
+    document.querySelectorAll('.sel-desk-color').forEach((s) => { s.value = state.deskTheme; });
+    refreshAllDeskTexturesAndBadges();
   });
 });
 
-document.getElementById('sel-desk-color').addEventListener('change', (e) => {
-  state.deskTheme = e.target.value;
-  refreshAllDeskTexturesAndBadges();
-});
-
-document.getElementById('btn-names').addEventListener('click', (e) => {
+const toggleNames = () => {
   const order = ['both', 'top', 'off'];
   state.nameMode = order[(order.indexOf(state.nameMode) + 1) % order.length];
-  const labels = {
-    both: '👤 이름표시: 상판+공중뱃지',
-    top: '👤 이름표시: 책상 상판만',
-    off: '👤 이름표시: 숨김',
-  };
-  e.currentTarget.textContent = labels[state.nameMode];
+  updateToggleLabels();
   refreshAllDeskTexturesAndBadges();
-});
-
-document.getElementById('btn-seated').addEventListener('click', (e) => {
+};
+const toggleSeated = () => {
   state.seatedMode = !state.seatedMode;
-  e.currentTarget.textContent = state.seatedMode ? '🪑 의자: 착석중 (550mm)' : '🪑 의자: 넣음 (공석)';
+  updateToggleLabels();
   updateChairPositions();
   rebuildMarketingAndRulers();
-});
-
-document.getElementById('btn-cutaway').addEventListener('click', (e) => {
+};
+const toggleCutaway = () => {
   state.cutawayWalls = !state.cutawayWalls;
-  e.currentTarget.textContent = state.cutawayWalls ? '🧱 벽 높이: 단면 0.9m' : '🧱 벽 높이: 실제 2.7m';
+  updateToggleLabels();
   rebuildWalls();
-});
-
-document.getElementById('btn-rulers').addEventListener('click', (e) => {
+};
+const toggleRulers = () => {
   state.showRulers = !state.showRulers;
   rulerGroup.visible = state.showRulers;
-  e.currentTarget.textContent = state.showRulers ? '📏 치수선: 켜짐' : '📏 치수선: 꺼짐';
+  updateToggleLabels();
+};
+
+['btn-names', 'mob-btn-names'].forEach((id) => document.getElementById(id)?.addEventListener('click', toggleNames));
+['btn-seated', 'mob-btn-seated'].forEach((id) => document.getElementById(id)?.addEventListener('click', toggleSeated));
+['btn-cutaway', 'mob-btn-cutaway'].forEach((id) => document.getElementById(id)?.addEventListener('click', toggleCutaway));
+['btn-rulers', 'mob-btn-rulers'].forEach((id) => document.getElementById(id)?.addEventListener('click', toggleRulers));
+document.getElementById('mob-btn-pdf')?.addEventListener('click', () => {
+  document.getElementById('settings-sheet').classList.remove('open-sheet');
 });
 
-function onResize() {
-  const w = canvasWrap.clientWidth || window.innerWidth;
-  const h = canvasWrap.clientHeight || Math.max(480, window.innerHeight - 150);
-  renderer.setSize(w, h);
-  const aspect = w / h;
-  perspCam.aspect = aspect;
-  perspCam.updateProjectionMatrix();
-  orthoCam.left = -orthoFrustum * aspect;
-  orthoCam.right = orthoFrustum * aspect;
-  orthoCam.top = orthoFrustum;
-  orthoCam.bottom = -orthoFrustum;
-  orthoCam.updateProjectionMatrix();
-}
-window.addEventListener('resize', onResize);
-onResize();
+// Mobile Settings Sheet & Collapsible KPI Strip & Inspector Close
+const settingsDrawer = document.getElementById('settings-sheet');
+document.getElementById('btn-mob-settings').addEventListener('click', () => {
+  settingsDrawer.classList.toggle('open-sheet');
+});
+document.getElementById('btn-close-settings').addEventListener('click', () => {
+  settingsDrawer.classList.remove('open-sheet');
+});
+
+document.getElementById('mob-kpi-strip').addEventListener('click', () => {
+  state.kpiExpanded = !state.kpiExpanded;
+  document.getElementById('kpi-card').classList.toggle('mob-show-kpi', state.kpiExpanded);
+  document.getElementById('mob-kpi-chevron').textContent = state.kpiExpanded ? '닫기 ▼' : '상세 ▲';
+});
+
+document.getElementById('btn-close-insp').addEventListener('click', () => {
+  document.getElementById('inspector-card').classList.add('hidden');
+});
+
+// Mobile On-Screen Touch Walk Pad
+document.querySelectorAll('[data-walk-dir]').forEach((btn) => {
+  const dir = btn.dataset.walkDir;
+  const start = (ev) => {
+    ev.preventDefault();
+    if (dir === 'up') touchWalk.fwd = 1;
+    if (dir === 'down') touchWalk.fwd = -1;
+    if (dir === 'left') touchWalk.right = -1;
+    if (dir === 'right') touchWalk.right = 1;
+  };
+  const stop = (ev) => {
+    ev.preventDefault();
+    if (dir === 'up' || dir === 'down') touchWalk.fwd = 0;
+    if (dir === 'left' || dir === 'right') touchWalk.right = 0;
+  };
+  btn.addEventListener('pointerdown', start);
+  btn.addEventListener('pointerup', stop);
+  btn.addEventListener('pointerleave', stop);
+  btn.addEventListener('pointercancel', stop);
+});
+
+window.addEventListener('resize', syncProjection);
 
 let prevTime = performance.now();
 function animate(now) {
@@ -85906,10 +86175,10 @@ function animate(now) {
     const speed = (keysDown.has('ShiftLeft') ? 6.5 : 3.6) * dt;
     const fwd = new Vector3(-Math.sin(walkYaw), 0, -Math.cos(walkYaw));
     const right = new Vector3(Math.cos(walkYaw), 0, -Math.sin(walkYaw));
-    if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) perspCam.position.addScaledVector(fwd, speed);
-    if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) perspCam.position.addScaledVector(fwd, -speed);
-    if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) perspCam.position.addScaledVector(right, speed);
-    if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) perspCam.position.addScaledVector(right, -speed);
+    const moveF = (keysDown.has('KeyW') || keysDown.has('ArrowUp') ? 1 : 0) - (keysDown.has('KeyS') || keysDown.has('ArrowDown') ? 1 : 0) + touchWalk.fwd;
+    const moveR = (keysDown.has('KeyD') || keysDown.has('ArrowRight') ? 1 : 0) - (keysDown.has('KeyA') || keysDown.has('ArrowLeft') ? 1 : 0) + touchWalk.right;
+    if (moveF !== 0) perspCam.position.addScaledVector(fwd, Math.sign(moveF) * speed);
+    if (moveR !== 0) perspCam.position.addScaledVector(right, Math.sign(moveR) * speed);
     perspCam.position.y = 1.65;
     const lookDir = new Vector3(
       -Math.sin(walkYaw) * Math.cos(walkPitch),
