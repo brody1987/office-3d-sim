@@ -105,8 +105,9 @@
       .topbar { padding: 7px 10px 8px; flex-direction: column; align-items: stretch; gap: 7px; }
       .brand-title { font-size: 13px; }
       .brand-sub { display: none; }
-      .plan-tabs { width: 100%; display: grid; grid-template-columns: 1.32fr 0.96fr 0.88fr 0.84fr; gap: 4px; }
-      .plan-btn { padding: 9px 2px; font-size: 12px; text-align: center; border-radius: 8px; }
+      .plan-tabs { width: 100%; display: flex; overflow-x: auto; gap: 5px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .plan-tabs::-webkit-scrollbar { display: none; }
+      .plan-btn { padding: 8px 10px; font-size: 12px; text-align: center; border-radius: 8px; flex-shrink: 0; }
 
       .kpi-card { display: none; left: 10px; right: 10px; bottom: 8px; max-width: none; }
       .kpi-card.mob-show-kpi { display: block; }
@@ -159,7 +160,8 @@
 
     <!-- 부서장 베스트 3개 시안 + 변경전 원클릭 비교 탭 -->
     <div class="plan-tabs">
-      <button data-plan="mgr_a" class="plan-btn active-plan">★ 시안 1 (북측중앙 지휘석)</button>
+      <button data-plan="mgr_a" class="plan-btn active-plan">★ 시안 1 (전진상석+대형회의탁자)</button>
+      <button data-plan="mgr_a_open" class="plan-btn">시안 1-원안 (광장형)</button>
       <button data-plan="mgr_b" class="plan-btn">시안 2 (좌상단 코너부스)</button>
       <button data-plan="mgr_c" class="plan-btn">시안 3 (좌측 리더T포드)</button>
       <button data-plan="plan_4" class="plan-btn">변경전 비교</button>
@@ -84052,8 +84054,1409 @@ const DATA = {
   ],
   "marketing_variants": {
     "mgr_a": {
-      "title": "★ 베스트 시안 1 — 북측 중앙 컨트롤타워 지휘석 (1 + 7 + 7 대칭형 · 최우선 추천)",
-      "summary": "[추천 1순위] 허곤 부서장 북측중앙 남향 상석(등뒤 월넛책장+크레덴자) · 전 부서원 12명 한눈에 통솔 · 중앙광장 3,800mm",
+      "title": "★ 베스트 시안 1 — 부서장 전진 상석 + 전면 대형 회의테이블(3.2m) + 공석 삭제",
+      "summary": "[추천 1순위] 허곤 부서장석 전진(등뒤 1,340mm) + 전면 3,200×1,100 대형 회의테이블(8~10인) + 양옆 공석 삭제(1·2팀 6+6 실배정)",
+      "leader_cam": {
+        "eye": [
+          12200,
+          1620,
+          4520
+        ],
+        "look": [
+          12200,
+          960,
+          9100
+        ]
+      },
+      "zones": [
+        {
+          "id": "mid_meet",
+          "name": "중회의실",
+          "x0": 0,
+          "z0": 0,
+          "x1": 3350,
+          "z1": 2700,
+          "dim_label": "약 3,350 × 2,700 mm",
+          "color": "#dfe5ee"
+        },
+        {
+          "id": "ceo",
+          "name": "대표실",
+          "x0": 3350,
+          "z0": 0,
+          "x1": 8250,
+          "z1": 3000,
+          "dim_label": "약 4,900 × 3,000 mm",
+          "color": "#e5e3de"
+        },
+        {
+          "id": "mgmt",
+          "name": "경영지원팀",
+          "x0": 8250,
+          "z0": 0,
+          "x1": 15850,
+          "z1": 3000,
+          "dim_label": "지그재그 벽면배치 (중앙통로 1,450mm)",
+          "color": "#d8efe6"
+        },
+        {
+          "id": "sales",
+          "name": "영업부",
+          "x0": 15850,
+          "z0": 0,
+          "x1": 21042,
+          "z1": 12406,
+          "dim_label": "세로 아일랜드 정렬 (복도 2,440mm)",
+          "color": "#dce8f8"
+        },
+        {
+          "id": "corridor_n",
+          "name": "상단 복도",
+          "x0": 0,
+          "z0": 2700,
+          "x1": 8250,
+          "z1": 4100,
+          "dim_label": "통로 폭 약 1,100 mm",
+          "color": "#e8ecf2"
+        },
+        {
+          "id": "lg_meet",
+          "name": "대회의실 (위치이동)",
+          "x0": 0,
+          "z0": 4100,
+          "x1": 3000,
+          "z1": 12406,
+          "dim_label": "3,000 × 8,306 mm (상단복도 독립출입)",
+          "color": "#dce3ed"
+        },
+        {
+          "id": "cs",
+          "name": "CS팀 (확장·회전)",
+          "x0": 3000,
+          "z0": 4100,
+          "x1": 6400,
+          "z1": 8550,
+          "dim_label": "3,400 × 4,450 mm (독립출입·병목해소)",
+          "color": "#d8efe6"
+        },
+        {
+          "id": "sm_meet",
+          "name": "소회의실 (독립출입!)",
+          "x0": 3000,
+          "z0": 8550,
+          "x1": 6400,
+          "z1": 12406,
+          "dim_label": "3,400 × 3,856 mm (중앙홀 직결 도어)",
+          "color": "#d8e8f8"
+        },
+        {
+          "id": "marketing",
+          "name": "마케팅부 (시안1 · 전진상석 + 대형회의탁자)",
+          "x0": 6400,
+          "z0": 3000,
+          "x1": 15850,
+          "z1": 12406,
+          "dim_label": "부서장 전진상석(1) + 전면 3.2m 회의테이블 + 좌우 6+6 = 13석(공석0)",
+          "color": "#ebe9e4"
+        },
+        {
+          "id": "corridor_s",
+          "name": "남측 복도 / 로비",
+          "x0": 0,
+          "z0": 12406,
+          "x1": 12122,
+          "z1": 13906,
+          "dim_label": "폭 1,500 mm 복도",
+          "color": "#e6eaf0"
+        },
+        {
+          "id": "entrance",
+          "name": "입구 / 엘리베이터",
+          "x0": 9522,
+          "z0": 13906,
+          "x1": 12122,
+          "z1": 17300,
+          "dim_label": "약 2,600 × 3,394 mm",
+          "color": "#dadfe8"
+        },
+        {
+          "id": "wc_m",
+          "name": "남자화장실",
+          "x0": 2500,
+          "z0": 13906,
+          "x1": 5400,
+          "z1": 15850,
+          "dim_label": "외부 공용부",
+          "color": "#dce2e9"
+        },
+        {
+          "id": "wc_f",
+          "name": "여자화장실",
+          "x0": 2500,
+          "z0": 15850,
+          "x1": 6350,
+          "z1": 18200,
+          "dim_label": "외부 공용부",
+          "color": "#e5dfe4"
+        },
+        {
+          "id": "weiden",
+          "name": "웨이든팀",
+          "x0": 12122,
+          "z0": 12406,
+          "x1": 16008,
+          "z1": 19381,
+          "dim_label": "3,886 × 6,975 mm",
+          "color": "#dfe8e5"
+        },
+        {
+          "id": "planning",
+          "name": "상품기획부",
+          "x0": 16008,
+          "z0": 12406,
+          "x1": 21042,
+          "z1": 19381,
+          "dim_label": "5,034 × 6,975 mm",
+          "color": "#e7e3de"
+        }
+      ],
+      "walls": [
+        {
+          "x1": 0,
+          "z1": 0,
+          "x2": 21042,
+          "z2": 0,
+          "t": 180,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 21042,
+          "z1": 0,
+          "x2": 21042,
+          "z2": 19381,
+          "t": 180,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 12122,
+          "z1": 19381,
+          "x2": 21042,
+          "z2": 19381,
+          "t": 180,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 12122,
+          "z1": 12406,
+          "x2": 12122,
+          "z2": 19381,
+          "t": 160,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 0,
+          "z1": 0,
+          "x2": 0,
+          "z2": 13906,
+          "t": 180,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 0,
+          "z1": 13906,
+          "x2": 5400,
+          "z2": 13906,
+          "t": 160,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 6350,
+          "z1": 13906,
+          "x2": 9522,
+          "z2": 13906,
+          "t": 160,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 9522,
+          "z1": 13906,
+          "x2": 9522,
+          "z2": 17300,
+          "t": 160,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 9522,
+          "z1": 17300,
+          "x2": 12122,
+          "z2": 17300,
+          "t": 160,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 2500,
+          "z1": 13906,
+          "x2": 2500,
+          "z2": 18200,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 5400,
+          "z1": 13906,
+          "x2": 5400,
+          "z2": 15850,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 2500,
+          "z1": 15850,
+          "x2": 6350,
+          "z2": 15850,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 6350,
+          "z1": 13906,
+          "x2": 6350,
+          "z2": 18200,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 2500,
+          "z1": 18200,
+          "x2": 6350,
+          "z2": 18200,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 850,
+          "z1": 2700,
+          "x2": 3350,
+          "z2": 2700,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 850,
+          "z1": 2700,
+          "x2": 850,
+          "z2": 3250,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 3350,
+          "z1": 0,
+          "x2": 3350,
+          "z2": 2700,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 3850,
+          "z1": 2150,
+          "x2": 3850,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 3850,
+          "z1": 3000,
+          "x2": 5150,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 6100,
+          "z1": 3000,
+          "x2": 8250,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 8250,
+          "z1": 0,
+          "x2": 8250,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 8250,
+          "z1": 3000,
+          "x2": 13400,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 14350,
+          "z1": 3000,
+          "x2": 15850,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 15850,
+          "z1": 0,
+          "x2": 15850,
+          "z2": 3000,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 0,
+          "z1": 12406,
+          "x2": 7200,
+          "z2": 12406,
+          "t": 140,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 8800,
+          "z1": 12406,
+          "x2": 12122,
+          "z2": 12406,
+          "t": 140,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 12122,
+          "z1": 12406,
+          "x2": 13400,
+          "z2": 12406,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 14600,
+          "z1": 12406,
+          "x2": 17800,
+          "z2": 12406,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 19200,
+          "z1": 12406,
+          "x2": 21042,
+          "z2": 12406,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 16008,
+          "z1": 12406,
+          "x2": 16008,
+          "z2": 19381,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 0,
+          "z1": 4100,
+          "x2": 1850,
+          "z2": 4100,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 3000,
+          "z1": 4100,
+          "x2": 3000,
+          "z2": 12406,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 3000,
+          "z1": 4100,
+          "x2": 5300,
+          "z2": 4100,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 3000,
+          "z1": 8550,
+          "x2": 6400,
+          "z2": 8550,
+          "t": 120,
+          "h": 2700,
+          "kind": "solid"
+        },
+        {
+          "x1": 6400,
+          "z1": 5150,
+          "x2": 6400,
+          "z2": 9850,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        },
+        {
+          "x1": 6400,
+          "z1": 10950,
+          "x2": 6400,
+          "z2": 12406,
+          "t": 120,
+          "h": 2700,
+          "kind": "glass"
+        }
+      ],
+      "fixed_desks": [
+        {
+          "id": "p4_ceo",
+          "dept": "대표실",
+          "cx": 4650,
+          "cz": 1350,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "최대표님",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_n1",
+          "dept": "경영지원팀",
+          "cx": 9100,
+          "cz": 440,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "N",
+          "person": "최대표님",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_n2",
+          "dept": "경영지원팀",
+          "cx": 10500,
+          "cz": 440,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "N",
+          "person": "김민정 대리",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_n3",
+          "dept": "경영지원팀",
+          "cx": 11900,
+          "cz": 440,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "N",
+          "person": "(예비석)",
+          "badge_red": false,
+          "empty": true,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_s1",
+          "dept": "경영지원팀",
+          "cx": 9800,
+          "cz": 2590,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "S",
+          "person": "김소연 부장",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_s2",
+          "dept": "경영지원팀",
+          "cx": 11200,
+          "cz": 2590,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "S",
+          "person": "김민경 주임",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_mgmt_s3",
+          "dept": "경영지원팀",
+          "cx": 12600,
+          "cz": 2590,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "S",
+          "person": "김수빈 사원",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_hd",
+          "dept": "영업부",
+          "cx": 19050,
+          "cz": 1450,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "S",
+          "person": "영업 5(팀장)",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_1l",
+          "dept": "영업부",
+          "cx": 18700,
+          "cz": 2500,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "영업 1",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_1r",
+          "dept": "영업부",
+          "cx": 19400,
+          "cz": 2500,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영업 2",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_2l",
+          "dept": "영업부",
+          "cx": 18700,
+          "cz": 3900,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "영업 3",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_2r",
+          "dept": "영업부",
+          "cx": 19400,
+          "cz": 3900,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영업 4",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b1",
+          "dept": "영업부",
+          "cx": 18700,
+          "cz": 7100,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "영업 6",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b2",
+          "dept": "영업부",
+          "cx": 19400,
+          "cz": 7100,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영업 7",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b3",
+          "dept": "영업부",
+          "cx": 18700,
+          "cz": 8500,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "영업 8",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b4",
+          "dept": "영업부",
+          "cx": 19400,
+          "cz": 8500,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영업 9",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b5",
+          "dept": "영업부",
+          "cx": 18700,
+          "cz": 9900,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "영업 10",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_sales_b6",
+          "dept": "영업부",
+          "cx": 19400,
+          "cz": 9900,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영업 11",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_cs_lt",
+          "dept": "CS팀",
+          "cx": 4250,
+          "cz": 5800,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "구진희 대리",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_cs_rt",
+          "dept": "CS팀",
+          "cx": 4950,
+          "cz": 5800,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "양석현 사원",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_cs_lb",
+          "dept": "CS팀",
+          "cx": 4250,
+          "cz": 7200,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "CS 3",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "p4_cs_rb",
+          "dept": "CS팀",
+          "cx": 4950,
+          "cz": 7200,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "CS 4",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "weiden_l1",
+          "dept": "웨이든팀",
+          "cx": 13300,
+          "cz": 14800,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "웨이든 1",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "weiden_r1",
+          "dept": "웨이든팀",
+          "cx": 14000,
+          "cz": 14800,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "웨이든 2",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "weiden_l2",
+          "dept": "웨이든팀",
+          "cx": 13300,
+          "cz": 16200,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "웨이든 3",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "weiden_r2",
+          "dept": "웨이든팀",
+          "cx": 14000,
+          "cz": 16200,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "웨이든 4",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "plan_l1",
+          "dept": "상품기획부",
+          "cx": 18175,
+          "cz": 14600,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "상품기획 1",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "plan_r1",
+          "dept": "상품기획부",
+          "cx": 18875,
+          "cz": 14600,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "상품기획 2",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "plan_l2",
+          "dept": "상품기획부",
+          "cx": 18175,
+          "cz": 16000,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "상품기획 3",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "plan_r2",
+          "dept": "상품기획부",
+          "cx": 18875,
+          "cz": 16000,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "상품기획 4",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "plan_b",
+          "dept": "상품기획부",
+          "cx": 18525,
+          "cz": 17050,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "N",
+          "person": "상품기획 5",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        }
+      ],
+      "props": [
+        {
+          "type": "table_meet",
+          "label": "중회의실 4인 테이블",
+          "cx": 2250,
+          "cz": 1550,
+          "sx": 1600,
+          "sz": 850,
+          "h": 720,
+          "chairs_n": 2,
+          "chairs_s": 2
+        },
+        {
+          "type": "table_meet",
+          "label": "대회의실 10인 테이블",
+          "cx": 1500,
+          "cz": 8300,
+          "sx": 1150,
+          "sz": 3800,
+          "h": 720,
+          "chairs_w": 5,
+          "chairs_e": 5
+        },
+        {
+          "type": "table_meet",
+          "label": "소회의실 4~6인 테이블",
+          "cx": 4850,
+          "cz": 10450,
+          "sx": 1600,
+          "sz": 850,
+          "h": 720,
+          "chairs_n": 2,
+          "chairs_s": 2
+        },
+        {
+          "type": "sofa_set",
+          "label": "대표실 응접 소파",
+          "cx": 6750,
+          "cz": 1700,
+          "sx": 1600,
+          "sz": 1800,
+          "h": 750
+        },
+        {
+          "type": "bookshelf",
+          "label": "부서장 등뒤 배산 책장 (3×5칸 월넛 책장 2개)",
+          "cx": 12000,
+          "cz": 3260,
+          "sx": 2600,
+          "sz": 400,
+          "h": 1850,
+          "color": "#4a3222"
+        },
+        {
+          "type": "storage",
+          "label": "경영지원 비품실 선반",
+          "cx": 15150,
+          "cz": 1900,
+          "sx": 1100,
+          "sz": 1900,
+          "h": 1900,
+          "color": "#cbd5e1"
+        },
+        {
+          "type": "storage",
+          "label": "공용 비품장",
+          "cx": 3340,
+          "cz": 10450,
+          "sx": 480,
+          "sz": 2200,
+          "h": 1850,
+          "color": "#cbd5e1"
+        },
+        {
+          "type": "cabinet",
+          "label": "인사/회계서류 캐비넷",
+          "cx": 4100,
+          "cz": 12720,
+          "sx": 4200,
+          "sz": 450,
+          "h": 1150,
+          "color": "#b8c4d4"
+        },
+        {
+          "type": "cabinet",
+          "label": "대표실 수납장",
+          "cx": 4250,
+          "cz": 320,
+          "sx": 1400,
+          "sz": 450,
+          "h": 1100,
+          "color": "#c9bfb3"
+        },
+        {
+          "type": "trophy",
+          "label": "장식장 (상패 등)",
+          "cx": 11750,
+          "cz": 13150,
+          "sx": 550,
+          "sz": 1300,
+          "h": 1950,
+          "color": "#cbd5e1"
+        },
+        {
+          "type": "island",
+          "label": "웨이든팀 아일랜드 식탁(남측배치)",
+          "cx": 14060,
+          "cz": 18650,
+          "sx": 2400,
+          "sz": 650,
+          "h": 920,
+          "color": "#d8cbb8"
+        },
+        {
+          "type": "whiteboard",
+          "label": "부착식 화이트보드",
+          "cx": 8340,
+          "cz": 1500,
+          "sx": 50,
+          "sz": 1600,
+          "h": 1200,
+          "y0": 950,
+          "color": "#ffffff"
+        },
+        {
+          "type": "printer",
+          "label": "1번: 경영지원 프린터",
+          "cx": 13950,
+          "cz": 520,
+          "sx": 620,
+          "sz": 580,
+          "h": 980
+        },
+        {
+          "type": "printer",
+          "label": "영업부 프린터기",
+          "cx": 16450,
+          "cz": 520,
+          "sx": 650,
+          "sz": 600,
+          "h": 980
+        },
+        {
+          "type": "printer",
+          "label": "마케팅부 프린터기",
+          "cx": 6850,
+          "cz": 11900,
+          "sx": 650,
+          "sz": 600,
+          "h": 980
+        },
+        {
+          "type": "bin",
+          "label": "일반쓰레기",
+          "cx": 450,
+          "cz": 3550,
+          "sx": 550,
+          "sz": 350,
+          "h": 750
+        },
+        {
+          "type": "bin",
+          "label": "쓰레기통",
+          "cx": 7500,
+          "cz": 13620,
+          "sx": 1800,
+          "sz": 380,
+          "h": 800
+        },
+        {
+          "type": "column",
+          "label": "기둥 1",
+          "cx": 5700,
+          "cz": 400,
+          "sx": 550,
+          "sz": 550,
+          "h": 2700
+        },
+        {
+          "type": "column",
+          "label": "기둥 2",
+          "cx": 15000,
+          "cz": 400,
+          "sx": 550,
+          "sz": 550,
+          "h": 2700
+        },
+        {
+          "type": "cabinet",
+          "label": "부서장 전용 사이드 크레덴자",
+          "cx": 11160,
+          "cz": 5150,
+          "sx": 600,
+          "sz": 700,
+          "h": 720,
+          "color": "#5c3d28"
+        },
+        {
+          "type": "table_meet",
+          "executive": true,
+          "label": "마케팅 대형 회의테이블 (3,200×1,100 · 8~10인)",
+          "cx": 12200,
+          "cz": 7950,
+          "sx": 1100,
+          "sz": 3200,
+          "h": 720,
+          "chairs_w": 4,
+          "chairs_e": 4
+        },
+        {
+          "type": "partition_leg",
+          "label": "2팀 남측 하프 파티션",
+          "cx": 15400,
+          "cz": 10030,
+          "sx": 1700,
+          "sz": 60,
+          "h": 1250,
+          "color": "#22252a"
+        }
+      ],
+      "desks": [
+        {
+          "id": "ma_head",
+          "dept": "마케팅부",
+          "cx": 12200,
+          "cz": 5150,
+          "sx": 1400,
+          "sz": 700,
+          "facing": "S",
+          "person": "허곤 (부서장)",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": true
+        },
+        {
+          "id": "ma_1l1",
+          "dept": "마케팅부",
+          "cx": 8650,
+          "cz": 6450,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "미르",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_1r1",
+          "dept": "마케팅부",
+          "cx": 9350,
+          "cz": 6450,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "다슬",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_1l2",
+          "dept": "마케팅부",
+          "cx": 8650,
+          "cz": 7850,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "로한",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_1r2",
+          "dept": "마케팅부",
+          "cx": 9350,
+          "cz": 7850,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "윤정",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_1l3",
+          "dept": "마케팅부",
+          "cx": 8650,
+          "cz": 9250,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "선미",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_1r3",
+          "dept": "마케팅부",
+          "cx": 9350,
+          "cz": 9250,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "은비",
+          "badge_red": false,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2l1",
+          "dept": "마케팅부",
+          "cx": 15050,
+          "cz": 6450,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "민지",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2r1",
+          "dept": "마케팅부",
+          "cx": 15750,
+          "cz": 6450,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "선민",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2l2",
+          "dept": "마케팅부",
+          "cx": 15050,
+          "cz": 7850,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "나현",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2r2",
+          "dept": "마케팅부",
+          "cx": 15750,
+          "cz": 7850,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "영헌",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2l3",
+          "dept": "마케팅부",
+          "cx": 15050,
+          "cz": 9250,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "E",
+          "person": "승희",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        },
+        {
+          "id": "ma_2r3",
+          "dept": "마케팅부",
+          "cx": 15750,
+          "cz": 9250,
+          "sx": 700,
+          "sz": 1400,
+          "facing": "W",
+          "person": "호진",
+          "badge_red": true,
+          "empty": false,
+          "is_leader": false
+        }
+      ],
+      "partition": {
+        "x1": 8150,
+        "z1": 10030,
+        "x2": 9850,
+        "z2": 10030,
+        "t": 60,
+        "h": 1250,
+        "label": "1팀 남측 하프 파티션 (중앙 4.7m 지휘·회의축 개방)"
+      },
+      "rulers": [
+        {
+          "x1": 9700,
+          "z1": 7850,
+          "x2": 11650,
+          "z2": 7850,
+          "desk_gap": 1950,
+          "seated_gap": 1120,
+          "status": "good",
+          "label": "시안1 통로1(1팀 ↔ 대형회의탁자): 1,950mm (평시착석 1,120mm · 동시회의 850mm 쾌적!)"
+        },
+        {
+          "x1": 12750,
+          "z1": 7850,
+          "x2": 14700,
+          "z2": 7850,
+          "desk_gap": 1950,
+          "seated_gap": 1120,
+          "status": "good",
+          "label": "시안1 통로2(대형회의탁자 ↔ 2팀): 1,950mm (좌우 완벽 대칭!)"
+        },
+        {
+          "x1": 13050,
+          "z1": 3460,
+          "x2": 13050,
+          "z2": 4800,
+          "desk_gap": 1340,
+          "seated_gap": 750,
+          "status": "good",
+          "label": "부서장 등뒤 배산 여유폭: 1,340mm (전진배치로 의자뒤 750mm 확보!)"
+        },
+        {
+          "x1": 6460,
+          "z1": 7850,
+          "x2": 8300,
+          "z2": 7850,
+          "desk_gap": 1840,
+          "seated_gap": 1290,
+          "status": "good",
+          "label": "좌측 CS·소회의실 복도: 1,840mm (착석후 1,290mm)"
+        },
+        {
+          "x1": 16100,
+          "z1": 7850,
+          "x2": 18350,
+          "z2": 7850,
+          "desk_gap": 2250,
+          "seated_gap": 1150,
+          "status": "good",
+          "label": "우측 영업부 연결 통로: 2,250mm (양측 착석후 1,150mm)"
+        },
+        {
+          "x1": 12200,
+          "z1": 9550,
+          "x2": 12200,
+          "z2": 12330,
+          "desk_gap": 2780,
+          "seated_gap": 2780,
+          "status": "good",
+          "label": "남측 로비 메인홀: 2,780mm 광폭!"
+        },
+        {
+          "x1": 10850,
+          "z1": 790,
+          "x2": 10850,
+          "z2": 2240,
+          "desk_gap": 1450,
+          "seated_gap": 900,
+          "status": "good",
+          "label": "[해결] 경영지원 중앙복도: 1,450mm (실효 900mm)"
+        },
+        {
+          "x1": 15910,
+          "z1": 2800,
+          "x2": 18350,
+          "z2": 2800,
+          "desk_gap": 2440,
+          "seated_gap": 1890,
+          "status": "good",
+          "label": "[해결] 영업부 좌측 메인복도: 2,440mm"
+        },
+        {
+          "x1": 5300,
+          "z1": 6500,
+          "x2": 6340,
+          "z2": 6500,
+          "desk_gap": 1040,
+          "seated_gap": 650,
+          "status": "good",
+          "label": "[해결] CS팀 통로 1,040mm · 소회의실 독립출입"
+        },
+        {
+          "x1": 14350,
+          "z1": 15500,
+          "x2": 15940,
+          "z2": 15500,
+          "desk_gap": 1590,
+          "seated_gap": 1040,
+          "status": "good",
+          "label": "[해결] 웨이든팀 우측 통로: 1,590mm"
+        }
+      ]
+    },
+    "mgr_a_open": {
+      "title": "시안 1-기본 — 북측 중앙 지휘석 (회의테이블 없는 중앙광장형)",
+      "summary": "[비교용] 허곤 부서장 북측중앙 상석 + 회의테이블 없이 중앙 3,800mm 광장 개방",
       "leader_cam": {
         "eye": [
           12200,
@@ -84149,7 +85552,7 @@ const DATA = {
         },
         {
           "id": "marketing",
-          "name": "마케팅부 (시안1 · 북측중앙 지휘석)",
+          "name": "마케팅부 (시안1-기본 · 중앙광장형)",
           "x0": 6400,
           "z0": 3000,
           "x1": 15850,
@@ -85159,7 +86562,7 @@ const DATA = {
       ],
       "desks": [
         {
-          "id": "ma_head",
+          "id": "mao_head",
           "dept": "마케팅부",
           "cx": 12200,
           "cz": 4550,
@@ -85172,7 +86575,7 @@ const DATA = {
           "is_leader": true
         },
         {
-          "id": "ma_1hd",
+          "id": "mao_1hd",
           "dept": "마케팅부",
           "cx": 9600,
           "cz": 5800,
@@ -85185,7 +86588,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1l1",
+          "id": "mao_1l1",
           "dept": "마케팅부",
           "cx": 9250,
           "cz": 6850,
@@ -85198,7 +86601,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1r1",
+          "id": "mao_1r1",
           "dept": "마케팅부",
           "cx": 9950,
           "cz": 6850,
@@ -85211,7 +86614,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1l2",
+          "id": "mao_1l2",
           "dept": "마케팅부",
           "cx": 9250,
           "cz": 8250,
@@ -85224,7 +86627,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1r2",
+          "id": "mao_1r2",
           "dept": "마케팅부",
           "cx": 9950,
           "cz": 8250,
@@ -85237,7 +86640,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1l3",
+          "id": "mao_1l3",
           "dept": "마케팅부",
           "cx": 9250,
           "cz": 9650,
@@ -85250,7 +86653,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_1r3",
+          "id": "mao_1r3",
           "dept": "마케팅부",
           "cx": 9950,
           "cz": 9650,
@@ -85263,7 +86666,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2hd",
+          "id": "mao_2hd",
           "dept": "마케팅부",
           "cx": 14800,
           "cz": 5800,
@@ -85276,7 +86679,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2l1",
+          "id": "mao_2l1",
           "dept": "마케팅부",
           "cx": 14450,
           "cz": 6850,
@@ -85289,7 +86692,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2r1",
+          "id": "mao_2r1",
           "dept": "마케팅부",
           "cx": 15150,
           "cz": 6850,
@@ -85302,7 +86705,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2l2",
+          "id": "mao_2l2",
           "dept": "마케팅부",
           "cx": 14450,
           "cz": 8250,
@@ -85315,7 +86718,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2r2",
+          "id": "mao_2r2",
           "dept": "마케팅부",
           "cx": 15150,
           "cz": 8250,
@@ -85328,7 +86731,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2l3",
+          "id": "mao_2l3",
           "dept": "마케팅부",
           "cx": 14450,
           "cz": 9650,
@@ -85341,7 +86744,7 @@ const DATA = {
           "is_leader": false
         },
         {
-          "id": "ma_2r3",
+          "id": "mao_2r3",
           "dept": "마케팅부",
           "cx": 15150,
           "cz": 9650,
@@ -85361,7 +86764,7 @@ const DATA = {
         "z2": 10430,
         "t": 60,
         "h": 1250,
-        "label": "1팀 남측 하프 파티션 (중앙 3.5m 지휘축 개방)"
+        "label": "1팀 남측 하프 파티션"
       },
       "rulers": [
         {
@@ -85372,7 +86775,7 @@ const DATA = {
           "desk_gap": 3800,
           "seated_gap": 2700,
           "status": "good",
-          "label": "시안1 통로1(중앙 지휘광장): 책상간 3,800mm (착석후 2,700mm 압도적 개방!)"
+          "label": "시안1-기본 통로1(중앙광장): 책상간 3,800mm (착석후 2,700mm)"
         },
         {
           "x1": 6460,
@@ -85382,7 +86785,7 @@ const DATA = {
           "desk_gap": 2440,
           "seated_gap": 1890,
           "status": "good",
-          "label": "좌측 CS·소회의실 복도: 2,440mm (착석후 1,890mm)"
+          "label": "좌측 CS·소회의실 복도: 2,440mm"
         },
         {
           "x1": 15500,
@@ -85392,7 +86795,7 @@ const DATA = {
           "desk_gap": 2850,
           "seated_gap": 1750,
           "status": "good",
-          "label": "우측 영업부 연결 통로: 2,850mm (착석후 1,750mm)"
+          "label": "우측 영업부 연결 통로: 2,850mm"
         },
         {
           "x1": 12200,
@@ -91150,13 +92553,53 @@ function buildPropsList(propsList) {
     if (p.type === 'table_meet') {
       const tg = new Group();
       tg.position.set(cx, 0, cz);
-      const top = new Mesh(new BoxGeometry(sx, 0.038, sz), mats.woodTable);
+      const topMat = p.executive
+        ? new MeshStandardMaterial({ color: 0x5c3d28, roughness: 0.46 })
+        : mats.woodTable;
+      const top = new Mesh(new BoxGeometry(sx, 0.038, sz), topMat);
       top.position.y = h - 0.019;
       top.castShadow = true;
       top.receiveShadow = true;
       const base = new Mesh(new BoxGeometry(sx * 0.52, h - 0.04, sz * 0.52), mats.deskLeg);
       base.position.y = (h - 0.04) * 0.5;
       tg.add(top, base);
+
+      if (p.executive) {
+        const cvs = document.createElement('canvas');
+        cvs.width = 440;
+        cvs.height = 1280;
+        const ctx = cvs.getContext('2d');
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(0, 0, 440, 1280);
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(14, 14, 412, 1252);
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(24, 24, 392, 1232);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 50px "Malgun Gothic", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('대형 회의테이블', 220, 560);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '700 38px "Malgun Gothic", sans-serif';
+        ctx.fillText('3200×1100', 220, 645);
+        ctx.fillText('(8~10인 브리핑)', 220, 710);
+        const tTex = new CanvasTexture(cvs);
+        tTex.colorSpace = SRGBColorSpace;
+        const topLabel = new Mesh(new PlaneGeometry(sx - 0.006, sz - 0.006), new MeshBasicMaterial({ map: tTex }));
+        topLabel.rotation.x = -Math.PI * 0.5;
+        topLabel.position.y = h + 0.002;
+        topLabel.userData.info = {
+          type: 'table',
+          title: p.label,
+          dept: '마케팅부 · 부서장 전면 브리핑존',
+          spec: `테이블 실축척: ${p.sx.toLocaleString()} × ${p.sz.toLocaleString()} × ${p.h} mm`,
+          pos: `도면 중심좌표: (${p.cx.toLocaleString()}, ${p.cz.toLocaleString()}) mm`,
+        };
+        allInteractables.push(topLabel);
+        tg.add(topLabel);
+      }
 
       const addMChair = (ox, oz, ry) => {
         const ch = new Mesh(new BoxGeometry(0.44, 0.44, 0.44), mats.chairSeat);
@@ -91268,7 +92711,7 @@ function rebuildFullOffice() {
 
     if (mob && (z.id.startsWith('corridor') || z.id.startsWith('wc_'))) continue;
 
-    const isSolvedRoom = ['mgr_a', 'mgr_b', 'mgr_c', 'plan_4'].includes(state.mktVariant) && (z.id === 'sm_meet' || z.id === 'cs' || z.id === 'mgmt' || z.id === 'sales');
+    const isSolvedRoom = ['mgr_a', 'mgr_a_open', 'mgr_b', 'mgr_c', 'plan_4'].includes(state.mktVariant) && (z.id === 'sm_meet' || z.id === 'cs' || z.id === 'mgmt' || z.id === 'sales');
     const lines = mob ? [z.name] : [z.name, z.dim_label];
     const sp = makeTextSprite(lines, {
       bg: isSolvedRoom ? 'rgba(6, 95, 70, 0.88)' : 'rgba(30, 41, 59, 0.80)',
@@ -91411,7 +92854,7 @@ function updateSummaryKPIs(variantObj, mktDesks, rulers) {
     kpiWarn.style.color = tightCnt === 0 ? '#34d399' : '#fb7185';
   }
   if (mobStrip && mktR) {
-    const pShortMap = { mgr_a: '★시안1(북측중앙)', mgr_b: '시안2(코너부스)', mgr_c: '시안3(리더포드)', plan_4: '변경전(기존)' };
+    const pShortMap = { mgr_a: '★시안1(전진+회의탁자)', mgr_a_open: '시안1-기본(광장)', mgr_b: '시안2(코너부스)', mgr_c: '시안3(리더포드)', plan_4: '변경전(기존)' };
     const pShort = pShortMap[state.mktVariant] || state.mktVariant;
     const bTxt = tightCnt === 0 ? '병목0곳!' : `병목${tightCnt}곳`;
     mobStrip.textContent = `${pShort}: 중앙${mktDesks.length}석(공석${emptyMkt}) · 통로${mktR.desk_gap.toLocaleString()}(착석${mktR.seated_gap.toLocaleString()}) · ${bTxt}`;
